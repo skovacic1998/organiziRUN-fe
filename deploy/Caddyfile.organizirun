@@ -1,0 +1,13 @@
+# Add this site block to /home/gymmi/gymmi/Caddyfile.
+# Both upstreams must be attached to the existing external Docker network: edge.
+organizirun.skovacic.dev {
+  encode zstd gzip
+
+  handle /api/* {
+    reverse_proxy organizirun-backend:8080
+  }
+
+  handle {
+    reverse_proxy organizirun-frontend:3000
+  }
+}
