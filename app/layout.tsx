@@ -3,8 +3,13 @@ import Script from "next/script";
 import "./globals.css";
 import { CookieBanner } from "../components/CookieBanner";
 import { Header } from "../components/Header";
+import { siteName, siteUrl } from "../lib/seo";
 
-export const metadata: Metadata = { title: "organiziRUN", description: "Tempo koji radi za sve." };
+export const metadata: Metadata = {
+  metadataBase: siteUrl,
+  title: { default: siteName, template: `%s | ${siteName}` },
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="hr" suppressHydrationWarning>

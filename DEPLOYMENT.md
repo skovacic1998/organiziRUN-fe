@@ -31,8 +31,10 @@ port `8080` only inside Docker, and join the existing external `edge` network. I
 
 ## Caddy
 
-Append the contents of `deploy/Caddyfile.organizirun` to `/home/gymmi/gymmi/Caddyfile`, then
-validate and reload without restarting existing applications:
+Add or update the `organizirun.skovacic.dev` block in `/home/gymmi/gymmi/Caddyfile` using
+`deploy/Caddyfile.organizirun`. Caddy sets `X-Robots-Tag: noindex` on run API responses because
+these requests bypass Next.js. Rebuilding the frontend alone does not update this rule.
+Validate and reload without restarting existing applications.
 
 ```bash
 docker exec gymmi-caddy-1 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
@@ -44,6 +46,9 @@ docker exec gymmi-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter c
 ```bash
 curl -I https://organizirun.skovacic.dev
 curl -I https://organizirun.skovacic.dev/api/actuator/health
+curl -sS https://organizirun.skovacic.dev/robots.txt
+curl -sS https://organizirun.skovacic.dev/sitemap.xml
+curl -sS -D - -o /dev/null https://organizirun.skovacic.dev/api/runs/invalid-test-token
 docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Networks}}'
 ```
 

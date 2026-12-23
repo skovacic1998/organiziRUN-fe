@@ -152,7 +152,18 @@ export default function CreatePage() {
           )}
           <p>
             Moj nadimak je {field("nickname", { placeholder: "Ana", maxLength: 100 })}, a moj easy
-            pace je {field("pace", { placeholder: "5:45", inputMode: "numeric" })} /km.
+            pace je{" "}
+            {field("pace", {
+              placeholder: "5:45",
+              inputMode: "numeric",
+              "aria-label": "Tempo laganog trčanja",
+              "aria-describedby": "pace-hint",
+            })}{" "}
+            /km.
+            <small id="pace-hint" className="pace-hint">
+              Easy pace je tempo laganog trčanja. Primjerice, 5:45 znači 5 minuta i 45 sekundi po
+              kilometru.
+            </small>
           </p>
           {pbs ? (
             <p className="pb-sentence">

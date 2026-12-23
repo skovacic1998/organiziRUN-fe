@@ -4,6 +4,8 @@ organizirun.skovacic.dev {
   encode zstd gzip
 
   handle /api/* {
+    @runs path /api/runs /api/runs/*
+    header @runs X-Robots-Tag "noindex"
     reverse_proxy organizirun-backend:8080
   }
 
