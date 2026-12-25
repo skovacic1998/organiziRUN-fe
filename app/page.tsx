@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InviteExample } from "../components/InviteExample";
 import { pageMetadata, siteName, siteUrl } from "../lib/seo";
 
 export const metadata = pageMetadata({
@@ -25,29 +26,32 @@ export default function Home() {
       />
       <section className="hero">
         <div>
-          <p className="eyebrow">Tempo koji radi za sve.</p>
-          <h1>Organiziraj trčanje s ekipom.</h1>
+          <h1>
+            Različit tempo. <span>Ista ekipa.</span>
+          </h1>
+          <p className="hero-lead">
+            Tebi je lagano 5:15. Prijatelju 6:30.
+            <br />
+            Svejedno možete trčati zajedno.
+          </p>
           <p className="intro">
-            Dogovori mjesto, vrijeme i udaljenost u jednoj pozivnici. Podijeli je s ekipom, a
-            organiziRUN će predložiti zajednički tempo.
+            Pošalji ekipi pozivnicu za trčanje, a organiziRUN će vam predložiti zajednički tempo.
           </p>
           <Link className="button" href="/create">
-            Stvori pozivnicu za trčanje
+            Organiziraj trčanje
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 12h16m-7-7 7 7-7 7"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </Link>
+          <p className="hero-note">Bez registracije. Bez instalacije.</p>
         </div>
-        <div className="invite-example">
-          <h2 className="eyebrow">Primjer pozivnice</h2>
-          <p>
-            Trčimo u <u>subotu, 17. 5.</u> u <u>8:00</u>.
-          </p>
-          <p>
-            Plan je prijeći <u>5,5 km</u>.
-          </p>
-          <p>
-            Nalazimo se <u>kod Jaruna</u>.
-          </p>
-          <small>5:45–6:00 min/km</small>
-        </div>
+        <InviteExample />
       </section>
       <section className="pace-steps">
         <h2>Kako dogovaramo tempo?</h2>
